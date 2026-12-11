@@ -19,11 +19,26 @@
     dpr=Math.min(devicePixelRatio||1,1.65,Math.sqrt(2700000/(w*h)));
     canvas.width=base.width=Math.ceil(w*dpr);canvas.height=base.height=Math.ceil(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);src.setTransform(dpr,0,0,dpr,0,0);
-    const ss=Math.max(w/image.width,h/image.height), iw=image.width*ss, ih=image.height*ss;
-    const mobile=w<=700, ox=clamp((mobile?.55:.64)*w-.66*iw,w-iw,0);
-    const oy=clamp((mobile?.37:.43)*h-.43*ih,h-ih,0);
-    fx=ox+iw*.63;fy=oy+ih*.43;
-    src.fillStyle=cool;src.fillRect(0,0,w,h);src.drawImage(image,ox,oy,iw,ih);
+    const mobile=w<=700;
+    const zoom=mobile ? .95 : .92;
+    const ss=Math.max(w/image.width,h/image.height)*zoom, iw=image.width*ss, ih=image.height*ss;
+    const ox=clamp((mobile?.55:.64)*w-.66*iw,Math.min(0,w-iw),Math.max(0,w-iw));
+    const oy=ih<h ? (h-ih)*.75 : clamp((mobile?.37:.43)*h-.43*ih,h-ih,0);
+    fx=ox+iw*.66; fy=oy+ih*.43;
+    src.fillStyle=cool; src.fillRect(0,0,w,h);
+    // Extend the edge colours into the new margin so the lens never exposes a hard frame.
+    const bands=(offset,length,extent,pixels)=>{
+      const result=[[0,pixels,offset,length]];
+      if(offset>0) result.push([0,1,0,offset+1]);
+      if(offset+length<extent) result.push([pixels-1,1,offset+length-1,extent-offset-length+1]);
+      return result;
+    };
+    const cols=bands(ox,iw,w,image.width),rows=bands(oy,ih,h,image.height);
+    for(const [sx,sw,dx,dw] of cols)for(const [sy,sh,dy,dh] of rows){
+      if(sx===0&&sw===image.width&&sy===0&&sh===image.height) continue;
+      src.drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh);
+    }
+    src.drawImage(image,ox,oy,iw,ih);
     x=fx;y=fy;seen=false;
     draw(performance.now());
   }
