@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--cobalt:#183ac1;--cream:#fff6e5;--acid:#eaff79;--line:#e2ebff44;--edge:clamp(20px,4vw,66px);--rail:clamp(72px,11vh,112px)}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;background:#112874;color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+body{overflow-x:hidden}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(640px,100svh);overflow:hidden;background:var(--cobalt)}
+.portrait,.tone,.grid,#glass{position:absolute;inset:0;width:100%;height:100%}
+.portrait{z-index:-3;background:radial-gradient(ellipse at 66% 45%,#3052e6,#1738bb 54%,#0d2276);background-image:url(portrait.webp),radial-gradient(ellipse at 66% 45%,#3052e6,#1738bb 54%,#0d2276);background-size:cover;background-position:62% center}
+#glass{display:block}
+.tone{z-index:-2;background:linear-gradient(90deg,#071857b0 0%,#0b21685e 33%,transparent 67%),linear-gradient(0deg,#09174495,transparent 24%,transparent 82%,#0f2c8175);pointer-events:none}
+.grid{z-index:-1;pointer-events:none;inset:var(--rail) var(--edge);width:auto;height:auto;border:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%);border-right:0}
+.grid::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) 50%,transparent 50%)}
+.top,.bottom{height:var(--rail);width:100%;padding:0 var(--edge);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
+.top{border-bottom:1px solid #d6e3ff1c}.bottom{border-top:1px solid #d6e3ff1c;margin-top:auto}
+.wordmark{font-size:clamp(30px,4vw,55px);line-height:.9;font-weight:950;letter-spacing:-.105em;width:max-content}
+.wordmark span{font:700 .32em Arial;vertical-align:top;margin-left:.3em;letter-spacing:0}
+.descriptor,.eyebrow,.instruction,.material,button{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.3;letter-spacing:.12em}
+.descriptor{text-align:center}.material{text-align:right}.bottom p{text-align:center;font-weight:700;margin:0}
+button{justify-self:end;background:#152c8a74;color:var(--cream);border:1px solid var(--line);border-radius:50px;padding:10px 14px;display:flex;gap:8px;align-items:center;cursor:pointer;letter-spacing:.035em;white-space:nowrap}
+button:hover,button:focus-visible{border-color:var(--acid);outline:2px solid var(--acid);outline-offset:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acid)}button[aria-pressed=true] .dot{background:transparent;border:1px solid var(--cream)}
+.statement{flex:1;min-height:0;padding:clamp(30px,6vh,80px) calc(var(--edge) + clamp(12px,2.5vw,42px));display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.eyebrow{margin:0 0 clamp(16px,3vh,33px) .31em;color:var(--acid);font-weight:700}
+h1{margin:0;font-size:clamp(70px,min(12.5vw,19vh),232px);letter-spacing:-.102em;line-height:.77;font-weight:950;font-family:"Arial Black","DejaVu Sans",Arial,sans-serif;text-shadow:0 4px 35px #08195224}
+h1>span{display:block;width:max-content}h1>span+span{margin-top:.075em}.punct{color:var(--acid);font:inherit;margin-left:.015em}
+.instruction{display:flex;align-items:center;gap:12px;color:var(--acid)}.instruction i{display:block;width:19px;height:19px;border-radius:50%;border:1px solid currentColor;position:relative}.instruction i::before,.instruction i::after{content:"";background:currentColor;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:1px}.instruction i::after{width:1px;height:26px}
+@media(max-width:700px){:root{--rail:75px}.hero{min-height:max(610px,100svh)}.top,.bottom{grid-template-columns:1fr 1fr}.descriptor,.material{display:none}.bottom p{text-align:right}.statement{justify-content:end;padding-bottom:clamp(33px,8vh,88px)}h1{font-size:clamp(52px,14.6vw,105px)}.eyebrow{font-size:.74rem}.tone{background:linear-gradient(0deg,#071851e8 2%,#0a1c6690 37%,transparent 74%,#0d227f82)}.portrait{background-position:62% top}.grid{background:repeating-linear-gradient(90deg,transparent 0,transparent calc(33.33% - 1px),var(--line) calc(33.33% - 1px),var(--line) 33.33%)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
