@@ -4,6 +4,21 @@
 <meta name="theme-color" content="#1738bb"><meta name="description" content="I study how people make choices over time, how they decide when an option is good enough, and how rules shape who gets what.">
 <title>Research | Frédéric Mirindi</title>
 <link rel="stylesheet" href="style.css?v=profile2"><link rel="stylesheet" href="pages.css?v=1">
+<style>
+.research-studies{display:grid;gap:clamp(22px,4vw,47px)}
+.research-studies .study{border:1px solid var(--line);background:#132a82}
+.study-copy{padding:clamp(20px,3.1vw,37px);display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,1.45fr);gap:1rem 2.1rem;align-items:baseline}
+.study-copy h3{font-size:clamp(1.3rem,2.65vw,2.2rem);margin:0}
+.research-studies .study-copy p{max-width:58ch}
+.study figure{margin:0;border-top:1px solid var(--line);background:#0a1e66}
+.study figure > a{display:block}.study figure > a:focus-visible{outline-offset:-4px}
+.study figure img{width:100%;height:auto;display:block;background:#fff}
+.study .map-figure img{max-width:1120px;margin:auto;background:#102568}
+.study figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;padding:12px clamp(17px,3vw,35px);color:#cfdbf7;font-size:.83rem;line-height:1.45}
+.study figcaption a{color:#eaff79;text-underline-offset:3px}
+.academic-heading h1 > .punct{display:inline;width:auto}
+@media(max-width:700px){.study-copy{grid-template-columns:1fr;gap:.6rem}.study figcaption{padding-block:10px}}
+</style>
 </head><body class="academic">
 <a class="profile-skip" href="#main-content">Skip to content</a>
 <header class="top academic-top"><a class="wordmark personal-mark" href="./" aria-label="Frédéric Mirindi, PhD (c). Home"><span aria-hidden="true" class="mark-rule"></span><span class="mark-text">Frédéric Mirindi, PhD (c).</span></a><nav class="hero-nav" aria-label="Main navigation"><a href="./">Home</a><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a></nav></header>
@@ -11,10 +26,16 @@
 <header class="academic-heading"><div><p class="eyebrow">DOCTORAL RESEARCH</p><h1>Choice, attention<br>and allocation<span class="punct">.</span></h1></div><p class="deck">I study how people make choices over time, how they decide when an option is good enough, and how rules shape who gets what.</p></header>
 
 <section class="academic-section" aria-labelledby="thesis"><p class="eyebrow">IN PROGRESS</p><h2 id="thesis">Essays on Microeconomics Theory</h2>
-<div class="academic-grid">
-<article><h3>Stochastic Choice and Advertisement</h3><p>How does temporary advertising affect what people choose, especially when they do not always pick the same option?</p></article>
-<article><h3>Satisficing Theory</h3><p>How do people decide when to stop looking? My research examines how the threshold for a satisfactory option changes as people see more alternatives.</p></article>
-<article><h3>Matching Theory and Migration</h3><p>How can admission and allocation rules shape where people choose to settle? I’m interested in how matching mechanisms interact with incentives to stay.</p></article>
+<div class="research-studies">
+  <article class="study"><div class="study-copy"><h3>Stochastic Choice and Advertisement</h3><p>A temporary ad can draw attention to a product feature, such as zero sugar. Even after the advertised product leaves the menu, people may favor options that share that feature.</p></div>
+    <figure><a href="stochastic-choice.png" aria-label="Open the advertising example at full size"><img src="stochastic-choice.png" alt="A temporary zero-sugar drink leaves the menu, but the shopper remembers the attribute and considers Coca-Cola Zero and Pepsi Zero Sugar." width="1443" height="410"></a><figcaption><a href="stochastic-choice.png">View the full-size advertising example</a></figcaption></figure>
+  </article>
+  <article class="study"><div class="study-copy"><h3>Satisficing Theory</h3><p>The decision maker examines options one at a time. In this example, C first meets the aspiration threshold of 8, and the search continues to D and E.</p></div>
+    <figure><a href="satisficing-model.png" aria-label="Open the satisficing diagram at full size"><img src="satisficing-model.png" alt="Sequential search compared with all-at-once evaluation: C first reaches the threshold of 8, then the search continues to D and E." width="1333" height="397" loading="lazy"></a><figcaption><a href="satisficing-model.png">View the full-size satisficing model</a></figcaption></figure>
+  </article>
+  <article class="study"><div class="study-copy"><h3>Matching Theory and Migration</h3><p>The model matches immigrants’ preferred destinations with Canadian provinces’ priorities and admission quotas.</p></div>
+    <figure class="map-figure"><a href="canada-matching.svg" aria-label="Open the 3D Canada matching map at full size"><img src="canada-matching.svg" alt="A raised map of Canada's provinces and territories between two sides of a matching model: immigrants rank destinations, and provinces set priorities and quotas." width="1120" height="594" loading="lazy"></a><figcaption><a href="canada-matching.svg">Explore the 3D map</a><span>Conceptual model · <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/">Natural Earth boundaries</a></span></figcaption></figure>
+  </article>
 </div></section>
 <section class="academic-section"><p class="eyebrow">RELATED WORK</p><h2>Applied research</h2><p class="reading-copy">I also work with econometrics and machine learning on questions in energy, finance and development.</p><a class="text-link" href="publications.html">Browse selected publications</a></section>
 </main>
