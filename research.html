@@ -19,24 +19,30 @@
 .academic-heading h1 > .punct{display:inline;width:auto}
 @media(max-width:700px){.study-copy{grid-template-columns:1fr;gap:.6rem}.study figcaption{padding-block:10px}}
 
-.academic-heading.research-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,60px);padding-block:clamp(32px,6vw,85px)}
-.research-hero h1{font-size:clamp(2.65rem,5.25vw,5.6rem)}
-.research-hero .deck{margin-top:clamp(18px,2.8vw,32px);max-width:44ch}
-.campus-photo{min-width:0;margin:0;border:1px solid #a9beff65;background:#0b1e65;box-shadow:0 18px 42px #0718445c}
-.campus-photo img{display:block;width:100%;height:auto;aspect-ratio:1.64;object-fit:cover;object-position:center top}
-.campus-photo figcaption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.35rem .75rem;padding:13px 15px;border-top:2px solid var(--acid);color:var(--cream);font-size:.86rem;line-height:1.35}
-.campus-photo figcaption span{color:#c6d5fc;font: .69rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:880px){.academic-heading.research-hero{grid-template-columns:1fr}.research-hero h1{font-size:clamp(2.65rem,9vw,5.2rem)}}
+
+.academic-heading.research-hero{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:1fr;align-content:end;gap:clamp(16px,2vw,26px);min-height:clamp(460px,49vw,665px);padding:clamp(26px,4.4vw,64px);background:#0b1e65}
+.research-hero .campus-backdrop{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center top}
+.research-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#081745 1%,#0b2059d9 22%,#122e6e4d 59%,transparent 82%),linear-gradient(90deg,#081744b3 0%,#0a1c562e 54%,transparent 78%)}
+.research-hero h1{font-size:clamp(2.65rem,6.35vw,6.1rem);text-shadow:0 2px 20px #09194170}
+.research-hero .deck{margin-top:clamp(15px,2vw,26px);max-width:46ch}
+.research-hero .campus-credit{align-self:end;justify-self:end;display:flex;flex-wrap:wrap;gap:.3rem .75rem;align-items:baseline;margin:0;padding-top:.5rem;border-top:1px solid var(--acid);font-size:.86rem;color:var(--cream)}
+.campus-credit span{color:#d1dcff;font:.69rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+@media(max-width:700px){
+ .academic-heading.research-hero{min-height:0;padding-top:clamp(130px,45vw,280px)}
+ .research-hero .campus-backdrop{height:auto;aspect-ratio:4/3}
+ .research-hero::before{background:linear-gradient(0deg,#081745 6%,#0b2059e8 35%,#122e6e55 68%,transparent 94%)}
+ .research-hero h1{font-size:clamp(2.35rem,9.2vw,4.6rem)}
+ .research-hero .campus-credit{justify-self:start}
+}
 </style>
 </head><body class="academic">
 <a class="profile-skip" href="#main-content">Skip to content</a>
 <header class="top academic-top"><a class="wordmark personal-mark" href="./" aria-label="Frédéric Mirindi, PhD (c). Home"><span aria-hidden="true" class="mark-rule"></span><span class="mark-text">Frédéric Mirindi, PhD (c).</span></a><nav class="hero-nav" aria-label="Main navigation"><a href="./">Home</a><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a></nav></header>
 <main id="main-content" class="academic-main">
-<header class="academic-heading research-hero"><div><p class="eyebrow">DOCTORAL RESEARCH</p><h1>Choice, attention<br>and allocation<span class="punct">.</span></h1><p class="deck">I study how people make choices over time, how they decide when an option is good enough, and how rules shape who gets what.</p></div>
-  <figure class="campus-photo">
-    <img src="university-of-manitoba-campus.webp" width="1440" height="1080" fetchpriority="high" alt="The University of Manitoba’s columned entrance beneath a Canadian flag.">
-    <figcaption><strong>University of Manitoba</strong><span>Winnipeg, Canada</span></figcaption>
-  </figure>
+<header class="academic-heading research-hero">
+  <img class="campus-backdrop" src="university-of-manitoba-campus.webp" width="1440" height="1080" fetchpriority="high" alt="The University of Manitoba’s columned entrance beneath a Canadian flag.">
+  <div><p class="eyebrow">DOCTORAL RESEARCH</p><h1>Choice, attention<br>and allocation<span class="punct">.</span></h1><p class="deck">I study how people make choices over time, how they decide when an option is good enough, and how rules shape who gets what.</p></div>
+  <p class="campus-credit"><strong>University of Manitoba</strong><span>Winnipeg, Canada</span></p>
 </header>
 
 <section class="academic-section" aria-labelledby="thesis"><p class="eyebrow">IN PROGRESS</p><h2 id="thesis">Essays on Microeconomics Theory</h2>
