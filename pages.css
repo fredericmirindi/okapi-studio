@@ -22,3 +22,5 @@
 .academic-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:26px var(--edge);border-top:1px solid var(--line);color:#d5e0ff}
 @media(max-width:920px){.academic-top{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px}.academic-top .hero-nav{grid-row:auto;grid-column:1}.hero-nav{gap:clamp(9px,2vw,18px)}}
 @media(max-width:700px){.academic-heading{grid-template-columns:1fr;gap:20px}.academic-heading h1{font-size:clamp(2.75rem,12vw,4.7rem)}.academic-grid{grid-template-columns:1fr}.academic-grid article{border-right:0;border-bottom:1px solid var(--line)}.academic-grid article:last-child{border-bottom:0}.academic-row{grid-template-columns:1fr;gap:.5rem}}
+
+.academic-heading h1 > .punct{display:inline;width:auto}
