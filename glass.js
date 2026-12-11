@@ -2,13 +2,14 @@
   'use strict';
   const hero = document.querySelector('#hero'), canvas = document.querySelector('#glass');
   const button = document.querySelector('#motion'), label = document.querySelector('#motionText');
+  const clear = document.querySelector('#clearPortrait'), portraitText = document.querySelector('#portraitText');
   const hint = document.querySelector('#hint'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(pointer: coarse)');
   const ctx = canvas.getContext('2d', {alpha:false});
   if (!ctx) { button.hidden = true; hint.textContent = 'REEDED GLASS'; return; }
   const image = new Image();
   const base = document.createElement('canvas'), src = base.getContext('2d', {alpha:false});
-  let w=0,h=0,dpr=1, ready=false, raf=0, paused=reduce.matches, time=0, last=0, seen=false;
+  let w=0,h=0,dpr=1, ready=false, raf=0, clearView=false, paused=reduce.matches, time=0, last=0, seen=false;
   let fx=0,fy=0, x=0,y=0, px=0,py=0,vx=0,vy=0, speed=0, pointerTime=-Infinity;
   const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const cool='#1738bb';
@@ -32,6 +33,7 @@
   }
   function draw(now){
     if(!ready || !w) return;
+    if(clearView){ctx.drawImage(base,0,0,w,h);return;}
     const dt=clamp(now-last,0,40); last=now;
     if(!paused) time+=dt;
     const live=!paused && now-pointerTime < (touch.matches?2350:1450);
@@ -68,17 +70,18 @@
     ctx.beginPath();ctx.moveTo(x-r-8,y);ctx.lineTo(x-r+7,y);ctx.moveTo(x+r-7,y);ctx.lineTo(x+r+8,y);
     ctx.moveTo(x,y-r-8);ctx.lineTo(x,y-r+7);ctx.moveTo(x,y+r-7);ctx.lineTo(x,y+r+8);ctx.strokeStyle='#eaff79ce';ctx.stroke();
   }
-  function step(now){raf=0;draw(now);if(!paused&&!document.hidden)raf=requestAnimationFrame(step)}
+  function step(now){raf=0;draw(now);if(!paused&&!clearView&&!document.hidden)raf=requestAnimationFrame(step)}
   function sync(){
     button.setAttribute('aria-pressed',String(paused));label.textContent=paused?'Play motion':'Pause motion';
-    hint.textContent=paused?'MOTION PAUSED':touch.matches?'TOUCH TO REVEAL':'MOVE TO REVEAL';
+    hint.textContent=clearView?'CLEAR PORTRAIT':paused?'MOTION PAUSED':touch.matches?'TOUCH TO REVEAL':'MOVE TO REVEAL';
+    clear.setAttribute('aria-pressed',String(clearView));portraitText.textContent=clearView?'Reeded glass':'Clear view';
     hero.dataset.motion=paused?'paused':'playing';
     cancelAnimationFrame(raf);raf=0;last=performance.now();
     if(ready)draw(last);
-    if(ready&&!paused&&!document.hidden)raf=requestAnimationFrame(step);
+    if(ready&&!paused&&!clearView&&!document.hidden)raf=requestAnimationFrame(step);
   }
   function move(e){
-    if(paused) return;
+    if(paused || clearView) return;
     const b=hero.getBoundingClientRect();const nx=clamp(e.clientX-b.left,0,w),ny=clamp(e.clientY-b.top,0,h);
     const dx=seen?nx-px:0,dy=seen?ny-py:0;seen=true;
     vx=lerp(vx,clamp(dx,-140,140),.56);vy=lerp(vy,dy,.5);
@@ -86,10 +89,11 @@
   }
   hero.addEventListener('pointermove',move,{passive:true});hero.addEventListener('pointerdown',move,{passive:true});
   hero.addEventListener('pointerleave',()=>{pointerTime=-Infinity;seen=false},{passive:true});
+  clear.addEventListener('click',()=>{clearView=!clearView;pointerTime=-Infinity;sync()});
   button.addEventListener('click',()=>{paused=!paused;pointerTime=-Infinity;sync()});
   reduce.addEventListener('change',e=>{paused=e.matches;sync()});
   touch.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
-  image.onload=()=>{ready=true;size();new ResizeObserver(size).observe(hero);sync()};
+  image.onload=()=>{ready=true;clear.hidden=false;size();new ResizeObserver(size).observe(hero);sync()};
   image.onerror=()=>{canvas.hidden=true;button.hidden=true;hint.textContent='REEDED GLASS'};
   image.src='frederic-portrait.webp';sync();
 })();

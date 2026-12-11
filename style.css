@@ -47,3 +47,38 @@ h1>span{display:block;width:max-content}h1>span+span{margin-top:.075em}.punct{co
 .profile-footer{border-top:1px solid var(--line);padding:clamp(22px,3.5vw,45px);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:#e0e9ff}
 .profile-footer a{color:var(--acid);text-underline-offset:5px}
 @media(max-width:700px){.statement h1{font-size:clamp(43px,13vw,89px)}.profile-intro,.profile-grid{grid-template-columns:1fr}.profile-item{border-right:0;border-bottom:1px solid var(--line)}.profile-item:last-child{border-bottom:0}.bottom-center{justify-self:end}.profile-intro{gap:1rem}}
+
+/* Portfolio masthead and hero reading order */
+.top{grid-template-columns:minmax(200px,1fr) auto minmax(250px,1fr);gap:1.7rem}
+.personal-mark{display:inline-flex;align-items:center;gap:.72rem;white-space:nowrap;font-weight:650;letter-spacing:-.035em}
+.personal-mark .mark-text{font:inherit;font-size:clamp(1.05rem,2vw,1.8rem);margin:0;letter-spacing:inherit;vertical-align:baseline}
+.personal-mark .mark-rule{width:4px;height:1.24rem;background:var(--acid);display:block;margin:0}
+.hero-nav,.hero-controls{display:flex;align-items:center;gap:clamp(10px,1.8vw,25px)}
+.hero-nav a{color:var(--cream);text-decoration:none;font-size:.82rem;font-weight:700;white-space:nowrap}
+.hero-nav a:hover{text-decoration:underline;text-underline-offset:5px;color:var(--acid)}
+.hero-controls{justify-self:end;gap:8px}
+.hero-controls button{padding:8px 12px;min-height:38px}
+.focus-icon{display:block;position:relative;width:12px;height:12px;border:1px solid currentColor;border-radius:50%}
+.focus-icon::after{content:'';position:absolute;width:4px;height:4px;background:currentColor;border-radius:50%;inset:3px}
+.hero-controls button[aria-pressed=true]{border-color:var(--acid)}
+.statement h1{font-size:clamp(62px,min(10.1vw,16.1vh),160px);line-height:.79;letter-spacing:-.092em}
+.hero-copy{max-width:32ch;margin:clamp(16px,3vh,36px) 0 0 .22em;font-size:clamp(.97rem,1.65vw,1.3rem);line-height:1.42;font-weight:600;text-wrap:pretty;text-shadow:0 2px 14px #06163e,0 1px 3px #06163e}
+#profile,.profile-item{scroll-margin-top:16px}
+.profile-item:target{background:#142b8f}
+@media(max-width:920px){
+ .top{grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:.65rem;row-gap:.25rem;padding-top:8px;padding-bottom:9px}
+ .hero-nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:18px}
+ .hero-controls{grid-column:2;grid-row:1}
+}
+@media(max-width:700px){
+ :root{--rail:84px}
+ .hero-controls button{font-size:.68rem;padding:6px 8px;min-height:30px;gap:4px}
+ .hero-controls{gap:4px}
+ .hero-controls .dot{width:6px;height:6px}
+ .personal-mark{gap:.45rem}.personal-mark .mark-text{font-size:clamp(.86rem,4vw,1.35rem)}
+ .statement h1{font-size:clamp(49px,13vw,92px)}
+ .hero-copy{font-size:.97rem;margin-top:15px}
+ .hero-nav a{font-size:.75rem}
+ .instruction,.bottom-center{font-size:.72rem}
+}
+@media(max-width:355px){.top{padding-inline:14px}.hero-controls button{padding-inline:6px}.hero-controls .focus-icon,.hero-controls .dot{display:none}.statement h1{font-size:14vw}}
