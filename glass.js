@@ -19,7 +19,7 @@
     canvas.width=base.width=Math.ceil(w*dpr);canvas.height=base.height=Math.ceil(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);src.setTransform(dpr,0,0,dpr,0,0);
     const ss=Math.max(w/image.width,h/image.height), iw=image.width*ss, ih=image.height*ss;
-    const mobile=w<=700, ox=clamp((mobile?.55:.64)*w-.63*iw,w-iw,0);
+    const mobile=w<=700, ox=clamp((mobile?.55:.64)*w-.66*iw,w-iw,0);
     const oy=clamp((mobile?.37:.43)*h-.43*ih,h-ih,0);
     fx=ox+iw*.63;fy=oy+ih*.43;
     src.fillStyle=cool;src.fillRect(0,0,w,h);src.drawImage(image,ox,oy,iw,ih);
@@ -91,5 +91,5 @@
   touch.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
   image.onload=()=>{ready=true;size();new ResizeObserver(size).observe(hero);sync()};
   image.onerror=()=>{canvas.hidden=true;button.hidden=true;hint.textContent='REEDED GLASS'};
-  image.src='portrait.webp';sync();
+  image.src='frederic-portrait.webp';sync();
 })();
